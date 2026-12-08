@@ -10,3 +10,6 @@ Consulte as especificações detalhadas na atividade para implementar as seguint
 *   Criação da tela de **Perfil do Usuário** (`ProfilePage`).
 *   Configuração e validação de formulários com `TextFormField` e `FormState`.
 ```
+
+## Screenshots
+
