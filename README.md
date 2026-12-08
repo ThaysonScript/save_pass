@@ -9,9 +9,9 @@ Este repositório serve como base para a **Atividade de Navegação e Entrada de
 Consulte as especificações detalhadas na atividade para implementar as seguintes funcionalidades:
 *   Criação da tela de **Perfil do Usuário** (`ProfilePage`).
 *   Configuração e validação de formulários com `TextFormField` e `FormState`.
-```
 
-## Screenshots
 
-![image]()
+# Screenshots
+
+![image](Screenshot_2026-12-08-10-07-37-82_0d569b921c5654a7e5e69d7bb7c21c6c.jpg)
 ![image]()
