@@ -27,6 +27,26 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  Widget _headerAction({
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback onPressed,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.white),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      width: 48,
+      height: 48,
+      child: IconButton(
+        tooltip: tooltip,
+        icon: Icon(icon, color: AppColors.white),
+        onPressed: onPressed,
+      ),
+    );
+  }
+
   Widget header(BuildContext context) {
     // Escuta as alterações no controller do provider
     final controller = context.watch<SQlitePasswordController>();
@@ -37,22 +57,22 @@ class _HomePageState extends State<HomePage> {
         ? controller.profile!.username
         : 'Usuário';
 
-    // Obtém as iniciais do nome ou exibe "AL" por padrão
+    // Obtém as iniciais do nome ou exibe "US" por padrão
     final String initials = username.length >= 2
         ? username.substring(0, 2).toUpperCase()
         : 'US';
 
-    return SizedBox(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Container(
-                decoration: const BoxDecoration(
-                  color: AppColors.black800,
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                ),
+    return Row(
+      children: [
+        Tooltip(
+          message: 'Abrir perfil',
+          child: Material(
+            color: AppColors.black800,
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+            child: InkWell(
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
+              onTap: () => Navigator.pushNamed(context, '/profile'),
+              child: SizedBox(
                 width: 48,
                 height: 48,
                 child: Center(
@@ -64,40 +84,47 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text.rich(
-                    TextSpan(
-                      text: 'Olá, ',
-                      style: AppTextStyle.headline5,
-                      children: [
-                        TextSpan(text: username, style: AppTextStyle.headline4),
-                      ],
-                    ),
-                  ),
-                  Text('Sinta-se seguro aqui', style: AppTextStyle.subtitle2),
-                ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text.rich(
+                TextSpan(
+                  text: 'Olá, ',
+                  style: AppTextStyle.headline5,
+                  children: [
+                    TextSpan(text: username, style: AppTextStyle.headline4),
+                  ],
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                'Sinta-se seguro aqui',
+                style: AppTextStyle.subtitle2,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.white),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            width: 48,
-            height: 48,
-            child: IconButton(
-              icon: const Icon(Icons.add, color: AppColors.white),
-              onPressed: () {
-                Navigator.pushNamed(context, '/new_password');
-              },
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(width: 8),
+        _headerAction(
+          icon: Icons.person_outline,
+          tooltip: 'Meu perfil',
+          onPressed: () => Navigator.pushNamed(context, '/profile'),
+        ),
+        const SizedBox(width: 8),
+        _headerAction(
+          icon: Icons.add,
+          tooltip: 'Nova senha',
+          onPressed: () => Navigator.pushNamed(context, '/new_password'),
+        ),
+      ],
     );
   }
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:save_pass/ui/colors.dart';
 import 'package:save_pass/ui/text_styles.dart';
 
@@ -192,9 +192,7 @@ class AppTheme {
 
   static DialogThemeData get _dialogTheme {
     return DialogThemeData(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     );
   }
 
@@ -210,10 +208,7 @@ class AppTheme {
   static TabBarThemeData get _tabBarTheme {
     return const TabBarThemeData(
       indicator: UnderlineTabIndicator(
-        borderSide: BorderSide(
-          width: 2,
-          color: AppColors.primary,
-        ),
+        borderSide: BorderSide(width: 2, color: AppColors.primary),
       ),
       labelColor: AppColors.primary,
       unselectedLabelColor: AppColors.black25,

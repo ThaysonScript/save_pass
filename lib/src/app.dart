@@ -7,6 +7,7 @@ import 'package:save_pass/src/controller/sqlite_password_controller.dart';
 import 'package:save_pass/src/model/password_model.dart';
 import 'package:save_pass/src/view/home/home_page.dart';
 import 'package:save_pass/src/view/new_password_page/new_password_page.dart';
+import 'package:save_pass/src/view/profile/profile_page.dart';
 import 'package:save_pass/src/view/splash/splash_page.dart';
 import 'package:save_pass/ui/theme.dart';
 
@@ -36,7 +37,7 @@ class App extends StatelessWidget {
             builder: DevicePreview.appBuilder,
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
             supportedLocales: const [Locale('pt', 'BR'), Locale('en', 'US')],
-            theme: ThemeData.dark(),
+            theme: AppTheme.dark,
             home: const SplashPage(),
             onGenerateRoute: (settings) {
               switch (settings.name) {
@@ -51,6 +52,10 @@ class App extends StatelessWidget {
                           ? settings.arguments as PasswordModel
                           : null,
                     ),
+                  );
+                case '/profile':
+                  return MaterialPageRoute(
+                    builder: (context) => const ProfilePage(),
                   );
                 default:
                   return MaterialPageRoute(

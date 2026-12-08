@@ -12,6 +12,9 @@ class CustomTextField extends StatelessWidget {
     required this.controller,
     this.borderRadius = const BorderRadius.all(Radius.circular(8)),
     this.onChanged,
+    this.validator,
+    this.keyboardType,
+    this.textInputAction,
   });
 
   final String hintText;
@@ -20,11 +23,26 @@ class CustomTextField extends StatelessWidget {
   final Widget? suffix;
   final BorderRadius borderRadius;
   final void Function(String)? onChanged;
+  final FormFieldValidator<String>? validator;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
 
   @override
   Widget build(BuildContext context) {
+    final OutlineInputBorder border = OutlineInputBorder(
+      borderRadius: borderRadius,
+      borderSide: BorderSide.none,
+    );
+    final OutlineInputBorder focusedBorder = OutlineInputBorder(
+      borderRadius: borderRadius,
+      borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+    );
+    final OutlineInputBorder errorBorder = OutlineInputBorder(
+      borderRadius: borderRadius,
+      borderSide: const BorderSide(color: AppColors.red, width: 1.5),
+    );
+
     return Container(
-      height: 62,
       decoration: BoxDecoration(
         color: AppColors.black800,
         borderRadius: borderRadius,
@@ -34,12 +52,24 @@ class CustomTextField extends StatelessWidget {
         style: AppTextStyle.bodyText1,
         controller: controller,
         obscureText: obscureText,
+        validator: validator,
+        keyboardType: keyboardType,
+        textInputAction: textInputAction,
         decoration: InputDecoration(
           suffixIcon: suffix,
           hintText: hintText,
           hintStyle: AppTextStyle.bodyText1.copyWith(color: AppColors.gray500),
-          border: const OutlineInputBorder(),
-          focusedBorder: const OutlineInputBorder(),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 20,
+          ),
+          border: border,
+          enabledBorder: border,
+          focusedBorder: focusedBorder,
+          errorBorder: errorBorder,
+          focusedErrorBorder: errorBorder,
+          errorStyle: AppTextStyle.caption.copyWith(color: AppColors.red),
+          errorMaxLines: 2,
         ),
         onChanged: onChanged,
       ),
